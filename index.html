@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshMart – Mini Supermarket</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showSection('section-home')">
+      <div class="logo-mark">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="16" fill="#16a34a"/>
+          <path d="M8 12h16M10 12V9a6 6 0 0112 0v3M9 12l2 11h10l2-11" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">FreshMart</span>
+    </div>
+
+    <div class="nav-search-wrap">
+      <div class="nav-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="nav-search-input" placeholder="Search for fruits, drinks, dairy…" oninput="filterProducts()" />
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-cart-btn" onclick="showSection('section-cart')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-label">Cart</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HOME SECTION ========== -->
+  <div id="section-home" class="section active">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-tag"><span class="tag-dot"></span> Fresh &amp; Organic Daily</div>
+        <h1 class="hero-title">Shop Fresh,<br><em>Live Better</em></h1>
+        <p class="hero-desc">Hand-picked quality products from local farms. Fresh produce, premium dairy, and more — all at great prices.</p>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>10+</strong><small>Products</small></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><strong>5</strong><small>Categories</small></div>
+          <div class="stat-sep"></div>
+          <div class="stat-item"><strong>7%</strong><small>VAT incl.</small></div>
+        </div>
+        <button class="btn-hero" onclick="document.getElementById('shop-anchor').scrollIntoView({behavior:'smooth'})">
+          Shop Now
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-frame">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=720&q=85&auto=format&fit=crop" alt="Fresh Supermarket" class="hero-img" />
+          <div class="hero-float hero-float-1">🌿 100% Organic</div>
+          <div class="hero-float hero-float-2">⭐ Premium Quality</div>
+          <div class="hero-blob"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div id="shop-anchor" class="cat-strip">
+      <div class="cat-strip-inner">
+        <button class="cat-pill active" onclick="setCategory('All',this)">
+          <div class="cat-pill-img"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=80&q=70&auto=format&fit=crop&crop=center" alt="All"/></div>
+          <span>All Items</span>
+        </button>
+        <button class="cat-pill" onclick="setCategory('Drinks',this)">
+          <div class="cat-pill-img"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=80&q=70&auto=format&fit=crop&crop=center" alt="Drinks"/></div>
+          <span>Drinks</span>
+        </button>
+        <button class="cat-pill" onclick="setCategory('Fruits',this)">
+          <div class="cat-pill-img"><img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=80&q=70&auto=format&fit=crop&crop=center" alt="Fruits"/></div>
+          <span>Fruits</span>
+        </button>
+        <button class="cat-pill" onclick="setCategory('Vegetables',this)">
+          <div class="cat-pill-img"><img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=80&q=70&auto=format&fit=crop&crop=center" alt="Vegetables"/></div>
+          <span>Vegetables</span>
+        </button>
+        <button class="cat-pill" onclick="setCategory('Dairy',this)">
+          <div class="cat-pill-img"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=80&q=70&auto=format&fit=crop&crop=center" alt="Dairy"/></div>
+          <span>Dairy</span>
+        </button>
+        <button class="cat-pill" onclick="setCategory('Sauces',this)">
+          <div class="cat-pill-img"><img src="https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=80&q=70&auto=format&fit=crop&crop=center" alt="Sauces"/></div>
+          <span>Sauces</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SHOP AREA -->
+    <div class="shop-area">
+      <div class="shop-header">
+        <div>
+          <h2 id="shop-title" class="shop-title">All Products</h2>
+          <p id="shop-count" class="shop-count"></p>
+        </div>
+        <select id="sort-select" onchange="filterProducts()" class="sort-select">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+      <p id="no-products" class="no-products" style="display:none;">No products found. Try a different search or category.</p>
+    </div>
+
+  </div><!-- end section-home -->
+
+  <!-- ========== PRODUCT DETAIL MODAL ========== -->
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-inner">
+        <div class="modal-img-col">
+          <img id="modal-image" src="" alt="" />
+          <span class="modal-badge" id="modal-category"></span>
+        </div>
+        <div class="modal-info-col">
+          <h2 id="modal-name" class="modal-name"></h2>
+          <p id="modal-unit" class="modal-unit-text"></p>
+          <p id="modal-desc" class="modal-desc-text"></p>
+          <div class="modal-price-block">
+            <span id="modal-price" class="modal-price-big"></span>
+            <span id="modal-per" class="modal-per-text"></span>
+          </div>
+          <hr class="modal-hr"/>
+          <div class="qty-row">
+            <span class="qty-label">Quantity</span>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="changeModalQty(-1)">−</button>
+              <span id="modal-qty">1</span>
+              <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+            </div>
+          </div>
+          <div class="modal-sub-row">
+            <span class="modal-sub-label">Subtotal</span>
+            <span id="modal-subtotal" class="modal-sub-val">฿0.00</span>
+          </div>
+          <button class="btn-add-modal" onclick="addToCartFromModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CART SECTION ========== -->
+  <div id="section-cart" class="section">
+    <div class="cart-page">
+      <div class="cart-topbar">
+        <button class="back-link" onclick="showSection('section-home')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Continue Shopping
+        </button>
+        <h2 class="cart-page-title">Shopping Cart</h2>
+        <div></div>
+      </div>
+
+      <div id="cart-empty" class="cart-empty-state">
+        <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="1"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added any products yet.</p>
+        <button class="btn-primary" onclick="showSection('section-home')">Start Shopping</button>
+      </div>
+
+      <div id="cart-content" style="display:none;" class="cart-layout">
+        <div class="cart-items-col">
+          <div id="cart-items" class="cart-items-list"></div>
+        </div>
+        <div class="cart-summary-col">
+          <div class="summary-card">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-lines">
+              <div class="summary-line"><span>Subtotal</span><span id="subtotal">฿0.00</span></div>
+              <div class="summary-line"><span>VAT (7%)</span><span id="vat-amount">฿0.00</span></div>
+              <div class="summary-line summary-grand"><span>Total</span><span id="grand-total">฿0.00</span></div>
+            </div>
+            <button class="btn-primary w-full" onclick="handleCheckout()">
+              Checkout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <p class="secure-note">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Secure checkout · No hidden fees
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SUCCESS SECTION ========== -->
+  <div id="section-success" class="section">
+    <div class="success-page">
+      <div class="success-card">
+        <div class="success-check">
+          <svg width="60" height="60" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="30" fill="#16a34a"/>
+            <path d="M16 31l10 10 18-18" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h2>Order Confirmed!</h2>
+        <p class="success-sub">Thank you for shopping at <strong>FreshMart</strong>.<br>Your fresh items will be ready shortly.</p>
+        <div class="success-receipt" id="success-receipt"></div>
+        <button class="btn-primary" onclick="goHome()">
+          Back to Shop
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
